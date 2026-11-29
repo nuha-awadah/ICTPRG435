@@ -6,11 +6,11 @@ SYNOPSIS
 
 DESCRIPTION
 
-    This script is a simple file encryption and decryption
-    tool that uses the Caesar cipher method.
+    This script is a simple file encryption and
+    decryption tool that uses the Caesar cipher method.
 
-    The script allows the user to select either encryption
-    or decryption, enter a file path and provide an integer
+    The script allows the user to select encryption
+    or decryption, enter a file path and an integer as
     password that determines the shift value.
 
     The encryption process reads the original text file,
@@ -19,7 +19,7 @@ DESCRIPTION
 
     The decryption process verifies the password using
     SHA-256 hashing before decrypting the encrypted content
-    and saving it back into the original file.
+    and saving it back into the original file name.
 
 EXAMPLES
 
