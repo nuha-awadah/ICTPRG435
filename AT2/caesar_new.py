@@ -52,7 +52,6 @@ def shift_char_uppercase(character, shift_value):
     # convert the new ASCII number back into a character
     return chr(new_ascii_value)
 
-
 # a function to shift one lowercase letter.
 def shift_char_lowercase(character, shift_value):
     # convert the lowercase letter into its ASCII number
@@ -62,171 +61,164 @@ def shift_char_lowercase(character, shift_value):
     # convert the new ASCII number back into a character
     return chr(new_ascii_value)
 
-
-# s function to shift all letters in the content.
-def shift_letters(content, shift_value):
+# a function to shift all letters in the content
+def caeser_shift_letters(content, shift_value):
     # initialized a variable to put the results in
     result = ""
-    # looping through every character in the content.
+    # looping through every character in the content
     for character in content:
-        # Check whether the character is an uppercase English letter.
+        # check whether the character is an uppercase alphabet
         if 'A' <= character <= 'Z':
-            # Call the uppercase shifting function.
+            # call the uppercase shifting function
             shifted_char = shift_char_uppercase(character, shift_value)
-        # Otherwise, check whether the character is a lowercase English letter.
+        # else, check whether the character is a lowercase alphabet
         elif 'a' <= character <= 'z':
-            # Call the lowercase shifting function.
+            # call the lowercase shifting function
             shifted_char = shift_char_lowercase(character, shift_value)
-        # Handle characters that are not English letters.
+        # if the character is not an alphabet
         else:
-            # Keep numbers, punctuation, spaces and other characters unchanged.
+            # keep other characters besides alphabets unchanged
             shifted_char = character
-        # Append the processed character to the result string.
+        # add the processed character to the result string
         result += shifted_char
-    # Return the complete shifted content after the loop finishes.
+    # return the complete shifted content after the loop finishes
     return result
 
-
-# Define the Caesar cipher encryption function.
-def encrypt_caesar_cipher(content, shift_value):
-    # Shift letters forward using the supplied shift value.
-    return shift_letters(content, shift_value)
-
-
-# Define the Caesar cipher decryption function.
-def decrypt_caesar_cipher(content, shift_value):
-    # Reverse the shift to recover the original letters.
-    return shift_letters(content, -shift_value)
-
-
-# Define a function to encrypt a text file using an integer password.
+# a function to encrypt a text file using an integer password.
 def encrypt_file(file_path, password):
-    # Open the original file for reading as UTF-8, preserving line endings; close it automatically afterwards.
+    # open the original file for reading as UTF-8
     with open(file_path, 'r', encoding='utf-8', newline='') as file:
-        # Read the entire file into a string.
+        # read the entire file into a string
         file_content = file.read()
 
-    # Encrypt the file content using the password as the shift value.
-    encrypted_content = encrypt_caesar_cipher(file_content, password)
-    # Convert the password to text, then bytes, and generate its SHA256 hash as hexadecimal text.
+    # encrypt the file content using the password as the shift value
+    encrypted_content = caeser_shift_letters(file_content, password)
+
+    # convert the password to text, then bytes, and generate its SHA256 hash as hexadecimal text
     password_hash = SHA256.new(str(password).encode('utf-8')).hexdigest()
-    # Append the required .encrypted extension to the original file path.
+
+    # add the .encrypted extension to the original file path
     encrypted_file_path = file_path + '.encrypted'
 
-    # Open the encrypted output file for writing; an existing output file will be overwritten.
+    # open the encrypted output file for writing
     with open(encrypted_file_path, 'w', encoding='utf-8', newline='') as file:
-        # Write the password hash on the first line, followed by a newline.
+        # write the password hash on the first line and go to the next line
         file.write(password_hash + '\n')
-        # Write the encrypted content after the hash.
+        # write the encrypted content after the hash
         file.write(encrypted_content)
 
-    # Display the success message and encrypted file path.
+    # prints the success message and encrypted file path to the user
     print('File encrypted successfully. Saved as ' + encrypted_file_path)
 
-
-# Define a function to decrypt an encrypted text file.
+# a function to decrypt an encrypted text file.
 def decrypt_file(encrypted_file_path, password):
-    # Open the encrypted file for reading as UTF-8, preserving line endings.
+
+    # open the encrypted file for reading as UTF-8
     with open(encrypted_file_path, 'r', encoding='utf-8', newline='') as file:
-        # Read the first line containing the stored password hash and remove its trailing newline.
+        # read the first line containing the stored password hash and remove its trailing newline
         stored_hash = file.readline().rstrip('\n')
-        # Read the remaining encrypted content.
+        # read the remaining encrypted content
         encrypted_content = file.read()
 
-    # Check that the stored hash has 64 characters and contains only lowercase hexadecimal digits.
-    if len(stored_hash) != 64 or any(c not in '0123456789abcdef' for c in stored_hash):
-        # Display an error if the stored hash has an invalid format.
-        print('Invalid encrypted file format.')
-        # Stop this function without decrypting the file.
+    # check if the password hash in the encrypted file is valid
+    # check if the password hash contains 64 characters
+    if len(stored_hash) != 64:
+        print("Invalid password hash.")
         return
+    # Check if each character is a valid hexadecimal character
+    for char in stored_hash:
+        if char not in "0123456789abcdef":
+            print("Invalid password hash.")
+            return
 
-    # Generate a SHA256 hash from the password entered by the user.
+    # generate a SHA256 hash from the password entered by the user.
     password_hash = SHA256.new(str(password).encode('utf-8')).hexdigest()
-    # Compare the entered password hash with the stored password hash.
+
+    # compare the entered password hash with the stored password hash.
     if password_hash != stored_hash:
-        # Display an error when the hashes do not match.
+        # print an error message when the hashes do not match.
         print('Incorrect password.')
-        # Stop this function without creating a decrypted file.
+        # stop the function without creating a decrypted file.
         return
 
-    # Decrypt the content by reversing the Caesar cipher shift.
-    decrypted_content = decrypt_caesar_cipher(encrypted_content, password)
-    # Remove the .encrypted suffix to restore the original file path.
+    # decrypt the content by reversing the Caesar cipher shift.
+    decrypted_content = caeser_shift_letters(encrypted_content, -password)
+    # get original file path by excluding the .encrypted
     decrypted_file_path = encrypted_file_path[:-len('.encrypted')]
 
-    # Check whether the original output path already exists.
+    # check whether the original output path already exists
     if os.path.exists(decrypted_file_path):
-        # Warn the user to move or rename the existing file to avoid overwriting it.
+        # print an error message to the user to move or rename the existing file to avoid overwriting it
         print('Output file already exists. Rename or move it first.')
-        # Stop this function without writing the decrypted content.
+        # stop this function without writing the decrypted content.
         return
 
-    # Create a new UTF-8 file in exclusive creation mode (x), which refuses to overwrite existing files.
+    # create a new UTF-8 file in exclusive creation mode (x) that refuses to overwrite existing files.
     with open(decrypted_file_path, 'x', encoding='utf-8', newline='') as file:
-        # Write the decrypted content to the new file.
+        # write the decrypted content to the new file.
         file.write(decrypted_content)
 
-    # Display the success message and decrypted file path.
+    # print the success message and decrypted file path.
     print('File decrypted successfully. Saved as ' + decrypted_file_path)
 
 
-# Define the main function that controls user input and program execution.
+# the function that controls user input and program execution.
 def main():
 
-    # Ask for an operation, remove surrounding whitespace and convert it to lowercase.
+    # ask the user for an operation, remove surrounding whitespace and convert it to lowercase
     operation_choice = input('Select operation either Encrypt or Decrypt: ').strip().lower()
-    # Check whether the operation is neither encrypt nor decrypt.
+    # check if the operation is neither encrypt nor decrypt
     if operation_choice not in ('encrypt', 'decrypt'):
-        # Display an error message for an invalid operation.
+        # prints an error message if its not encrypt or decrypt
         print('Invalid operation choice.')
-        # Exit the main function.
+        # exit the function
         return
 
-    # Ask for the file path and remove surrounding whitespace.
+    # ask from the user for the file path and remove whitespace
     file_path = input('Enter the file path: ').strip()
-    # Check whether the path does not point to an existing regular file.
+    # check if the path does not point to an existing regular file in the folder
     if not os.path.isfile(file_path):
-        # Display an error message for a missing or invalid file path.
+        # prints an error message for a missing or invalid file path
         print('File not found. Please check the file path.')
-        # Exit the main function.
+        # exit the function
         return
 
-    # For decryption, check whether the file lacks the required .encrypted suffix.
+    # check if the file lacks the required .encrypted for decryption process
     if operation_choice == 'decrypt' and not file_path.endswith('.encrypted'):
-        # Display an error message for an invalid encrypted file extension.
+        # prints an error message for an invalid encrypted file extension.
         print('Invalid encrypted file extension.')
-        # Exit the main function.
+        # exit the function
         return
 
-    # Start a try block to handle invalid password input.
+    # try block to handle invalid password input
     try:
-        # Ask for the password and convert the input string into an integer.
+        # ask the user for the password and convert the input string into an integer
         password = int(input('Enter an integer password: '))
-    # Catch a ValueError if the input cannot be converted to an integer.
+    # throw a ValueError if the input cannot be converted to an integer.
     except ValueError:
-        # Tell the user that the password must be an integer.
+        # tells the user that the password must be an integer
         print('Invalid password. Enter an integer.')
-        # Exit the main function.
+        # exit the function
         return
 
-    # Start a try block to handle errors during file processing.
+    # a try catch block to handle errors during file processing
     try:
-        # Check whether the user selected encryption.
+        # check if the user selected encryption
         if operation_choice == 'encrypt':
-            # Call the file encryption function with the file path and password.
+            # call the file encryption function with the file path and password
             encrypt_file(file_path, password)
-        # Otherwise, the validated operation must be decryption.
+        # if the user did not encryption, its decryption process
         else:
-            # Call the file decryption function with the file path and password.
+            # call the file decryption function with the file path and password
             decrypt_file(file_path, password)
-    # Catch file system errors, text encoding errors or invalid values during processing.
+    # catch multiple file system errors, text encoding errors or invalid values
     except (OSError, UnicodeError, ValueError):
-        # Display an error message instead of allowing the program to crash.
+        # prints an error message instead of allowing the program to crash
         print('Unable to read or write the file.')
 
     print(f"\nID: 30148167, Initials:  NABMY")
 
-# Check whether this Python file is being run directly rather than imported.
+# check if this Python file is being run directly rather than imported
 if __name__ == '__main__':
-    # Call the main function to start the program.
+    # call the main function to start the program
     main()
