@@ -170,7 +170,7 @@ def decrypt_file(encrypted_file_path, password):
         # stop the function without creating a decrypted file.
         return
 
-    # decrypt the content by reversing the Caesar cipher shift.
+    # decrypt the content by reversing the Caesar cipher shift
     decrypted_content = caeser_shift(encrypted_content, -password)
     # get original file path by excluding the .encrypted
     decrypted_file_path = encrypted_file_path[:-len('.encrypted')]
