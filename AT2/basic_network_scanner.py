@@ -54,7 +54,7 @@ LICENSE
 
 VERSION
 
-    $Id$
+    1.0
 
 """
 

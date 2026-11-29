@@ -2,16 +2,48 @@
 """
 SYNOPSIS
 
-    TODO This describes how to run the script via CLI.
-    e.g. helloworld [-h,--help] [-v,--verbose] [--version]
+    python caeser_new.py
 
 DESCRIPTION
 
-    TODO This describes how to use this script.
+    This script is a simple file encryption and decryption
+    tool that uses the Caesar cipher method.
+
+    The script allows the user to select either encryption
+    or decryption, enter a file path and provide an integer
+    password that determines the shift value.
+
+    The encryption process reads the original text file,
+    encrypts its content and saves it into a new file with
+    the ".encrypted" extension.
+
+    The decryption process verifies the password using
+    SHA-256 hashing before decrypting the encrypted content
+    and saving it back into the original file.
 
 EXAMPLES
 
-    TODO: Show some examples of how to use this script.
+    Example 1: Encryption
+
+    Run the script:
+        python caesar_new.py
+
+    Select operation: Encrypt
+    File path: ~/encrypt.txt
+    Password: 3
+
+    Expected output file: encrypt.txt.encrypted
+
+    Example 2: Decryption
+
+    Run the script:
+        python caesar_new.py
+
+    Select operation: Decrypt
+    File path: ~/encrypt.txt.encrypted
+    Password: 3
+
+    Expected output file: encrypt.txt
 
 AUTHOR
 
@@ -26,7 +58,7 @@ LICENSE
 
 VERSION
 
-    $Id$
+    1.0
 
 Scenario 2: Caesar Cipher Encryption Script
 Create a script file that follows the provided pseudocode in Scenario 2.
