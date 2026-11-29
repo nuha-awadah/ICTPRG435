@@ -62,7 +62,7 @@ def shift_char_lowercase(character, shift_value):
     return chr(new_ascii_value)
 
 # a function to shift all letters in the content
-def caeser_shift_letters(content, shift_value):
+def caeser_shift(content, shift_value):
     # initialized a variable to put the results in
     result = ""
     # looping through every character in the content
@@ -84,7 +84,7 @@ def caeser_shift_letters(content, shift_value):
     # return the complete shifted content after the loop finishes
     return result
 
-# a function to encrypt a text file using an integer password.
+# a function to encrypt a text file using an integer password
 def encrypt_file(file_path, password):
     # open the original file for reading as UTF-8
     with open(file_path, 'r', encoding='utf-8', newline='') as file:
@@ -92,7 +92,7 @@ def encrypt_file(file_path, password):
         file_content = file.read()
 
     # encrypt the file content using the password as the shift value
-    encrypted_content = caeser_shift_letters(file_content, password)
+    encrypted_content = caeser_shift(file_content, password)
 
     # convert the password to text, then bytes, and generate its SHA256 hash as hexadecimal text
     password_hash = SHA256.new(str(password).encode('utf-8')).hexdigest()
@@ -110,7 +110,7 @@ def encrypt_file(file_path, password):
     # prints the success message and encrypted file path to the user
     print('File encrypted successfully. Saved as ' + encrypted_file_path)
 
-# a function to decrypt an encrypted text file.
+# a function to decrypt an encrypted text file
 def decrypt_file(encrypted_file_path, password):
 
     # open the encrypted file for reading as UTF-8
@@ -142,7 +142,7 @@ def decrypt_file(encrypted_file_path, password):
         return
 
     # decrypt the content by reversing the Caesar cipher shift.
-    decrypted_content = caeser_shift_letters(encrypted_content, -password)
+    decrypted_content = caeser_shift(encrypted_content, -password)
     # get original file path by excluding the .encrypted
     decrypted_file_path = encrypted_file_path[:-len('.encrypted')]
 
@@ -162,7 +162,7 @@ def decrypt_file(encrypted_file_path, password):
     print('File decrypted successfully. Saved as ' + decrypted_file_path)
 
 
-# the function that controls user input and program execution.
+# the function that controls user input and program execution
 def main():
 
     # ask the user for an operation, remove surrounding whitespace and convert it to lowercase
