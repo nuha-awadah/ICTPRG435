@@ -106,7 +106,7 @@ def get_input_ip():
     # FIX: return the list of validated network objects
     return networks
 
-#checking the port either open, closed, or filtered function
+# checking the port either open, closed, or filtered function
 def scan_port(scanIPAddress,port):
 
     #try except block to catch what type of error was put out when connecting to the network's ports
@@ -168,7 +168,7 @@ def scan_network(networks):
     except KeyboardInterrupt:
         print("\nScan stopped by the user.")
 
-# executes the main functions to control the program execution
+# executes the functions to control the program execution
 def main():
 
     #getting the input for ip address
