@@ -60,14 +60,6 @@ VERSION
 
     1.0
 
-Scenario 2: Caesar Cipher Encryption Script
-Create a script file that follows the provided pseudocode in Scenario 2.
-File Name: caesar_new.py
-Requirements:
-Include completed headers at the top of the script using the TMC_Header template.
-Add comments above each major block of code to explain its purpose.
-Double-check for any missing steps in your pseudocode and update the code as necessary.
-
 """
 # used to check if the file exists
 import os
