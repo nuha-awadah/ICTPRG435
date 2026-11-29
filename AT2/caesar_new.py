@@ -71,9 +71,10 @@ from Crypto.Hash import SHA256
 def shift_char_uppercase(character, shift_value):
     # convert the uppercase letter into its ASCII number
     ascii_value = ord(character)
-    # get the letter position by convert to a position from 0 to 25, add the shift,
-    # go around using modulo 26 to keep it in the alphabet ASCII number representation,
-    # and convert back to ASCII
+    # - ord('A') to convert ASCII value to normal alphabet position.
+    # + shift_value to shift the letter
+    # % 26 so it goes around the 25 alphabet
+    # + ord('A') so that it gets the actual number in ASCII for the letter representation
     new_ascii_value = ((ascii_value - ord('A') + shift_value) % 26) + ord('A')
     # convert the new ASCII number back into a character
     return chr(new_ascii_value)
